@@ -1,0 +1,83 @@
+{
+  "games": [
+    {
+      "title": "Stitch Loop",
+      "description": "Send bobbins around a loop to collect matching stitches and fill in pixel pictures.",
+      "url": "https://stubbsd.github.io/stitch-loop/",
+      "added": "2026-11-27",
+      "emoji": "🧶"
+    },
+    {
+      "title": "Picnic Sparkle",
+      "description": "Swipe to slice smiling fruit tossed up over a sunny picnic.",
+      "url": "https://stubbsd.github.io/picnic-sparkle/",
+      "audience": "for Molly",
+      "added": "2026-11-26",
+      "emoji": "✨"
+    },
+    {
+      "title": "VOIDLANCE",
+      "description": "A neon arcade shooter: defend the rift.",
+      "url": "https://stubbsd.github.io/voidlance/",
+      "audience": "grown-up",
+      "added": "2026-11-26",
+      "emoji": "👾"
+    },
+    {
+      "title": "Molly Whack a Mole",
+      "description": "A gentle carnival whack-a-mole.",
+      "url": "https://stubbsd.github.io/molly-whack-a-mole/",
+      "audience": "for Molly",
+      "added": "2026-11-26",
+      "emoji": "🔨"
+    },
+    {
+      "title": "Molly's Bus Buddies",
+      "description": "A calm planning puzzle: send colour-matched buses so the line keeps moving.",
+      "url": "https://stubbsd.github.io/molly-bus-buddies/",
+      "audience": "for Molly",
+      "added": "2026-11-25",
+      "emoji": "🚌"
+    },
+    {
+      "title": "Molly Hole",
+      "description": "Steer a growing hole that swallows a whole town.",
+      "url": "https://stubbsd.github.io/molly-hole-fresh/",
+      "audience": "for Molly",
+      "added": "2026-11-02",
+      "emoji": "🕳️"
+    },
+    {
+      "title": "Molly's Bottle Smash",
+      "description": "Aim and throw balls to smash bottles, plates and cups off the shelves.",
+      "url": "https://stubbsd.github.io/molly-bottle-smash/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🎯"
+    },
+    {
+      "title": "Molly's Gallop & Roll",
+      "description": "Roll a ball into holes to gallop your horse down the carnival track.",
+      "url": "https://stubbsd.github.io/molly-gallop-roll/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🐴"
+    },
+    {
+      "title": "Molly Colour Sort",
+      "description": "Pour layered colours between tubes until each tube holds a single colour.",
+      "url": "https://stubbsd.github.io/molly-colour-sort/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🧪"
+    },
+    {
+      "title": "Pebble Garden",
+      "description": "Slide coloured pebbles out through their matching exits.",
+      "url": "https://stubbsd.github.io/pebble-garden/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🪨"
+    }
+  ]
+}

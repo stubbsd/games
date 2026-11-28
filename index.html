@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1630">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Games">
+  <meta name="description" content="A gallery of games by StubbsD. No ads, no tracking.">
+  <title>Games — StubbsD</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <style>
+    :root {
+      --bg: #0e1630;
+      --bg-2: #152044;
+      --card: #1a2450;
+      --card-border: rgba(255,255,255,.08);
+      --ink: #f4f6ff;
+      --muted: #b7c0de;
+      --play: #ffd36a;
+      --play-ink: #1a1400;
+      --molly: #7ee0c2;
+      --grown: #f4a6c8;
+      --shadow: 0 10px 30px rgba(0,0,0,.28);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #24356e 0%, transparent 55%),
+        radial-gradient(900px 500px at 110% 0%, #3a2458 0%, transparent 50%),
+        var(--bg);
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header { margin-bottom: 2rem; }
+    .eyebrow {
+      margin: 0 0 .4rem;
+      font-size: .8rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 .6rem;
+      font-size: clamp(2.1rem, 7vw, 3.4rem);
+      letter-spacing: -.03em;
+      line-height: 1.05;
+    }
+    .lede {
+      margin: 0;
+      max-width: 32rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    #status {
+      margin: 0 0 1.25rem;
+      color: #ffd36a;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      #grid { grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
+    }
+    @media (min-width: 980px) {
+      #grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #22305f 0%, var(--card) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.15rem 1.2rem;
+      box-shadow: var(--shadow);
+      min-height: 100%;
+    }
+    .top {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      margin-bottom: .55rem;
+    }
+    .emoji {
+      font-size: 2rem;
+      line-height: 1;
+      width: 2.4rem;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+    .title {
+      margin: 0;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: .3rem;
+      padding: .12rem .5rem;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-transform: lowercase;
+    }
+    .badge.molly { background: rgba(126,224,194,.16); color: var(--molly); }
+    .badge.grown { background: rgba(244,166,200,.16); color: var(--grown); }
+    .desc {
+      margin: 0 0 1.1rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 1.05rem;
+      border-radius: 999px;
+      background: var(--play);
+      color: var(--play-ink);
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: .01em;
+    }
+    .play:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .play:active { transform: translateY(1px); }
+    footer {
+      margin-top: 2.4rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer a { color: var(--play); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">StubbsD</p>
+      <h1>Games</h1>
+      <p class="lede">A gallery of every game published so far. No ads, no tracking — tap a card to play.</p>
+    </header>
+    <p id="status" hidden></p>
+    <main id="grid"></main>
+    <footer>
+      <p>To add a newly published game, update <code>games.json</code> in the <a href="https://github.com/stubbsd/games">games repository</a>, or run <code>./add-game.sh</code>.</p>
+    </footer>
+  </div>
+  <script type="application/json" id="games-fallback">{
+  "games": [
+    {
+      "title": "Stitch Loop",
+      "description": "Send bobbins around a loop to collect matching stitches and fill in pixel pictures.",
+      "url": "https://stubbsd.github.io/stitch-loop/",
+      "added": "2026-11-27",
+      "emoji": "🧶"
+    },
+    {
+      "title": "Picnic Sparkle",
+      "description": "Swipe to slice smiling fruit tossed up over a sunny picnic.",
+      "url": "https://stubbsd.github.io/picnic-sparkle/",
+      "audience": "for Molly",
+      "added": "2026-11-26",
+      "emoji": "✨"
+    },
+    {
+      "title": "VOIDLANCE",
+      "description": "A neon arcade shooter: defend the rift.",
+      "url": "https://stubbsd.github.io/voidlance/",
+      "audience": "grown-up",
+      "added": "2026-11-26",
+      "emoji": "👾"
+    },
+    {
+      "title": "Molly Whack a Mole",
+      "description": "A gentle carnival whack-a-mole.",
+      "url": "https://stubbsd.github.io/molly-whack-a-mole/",
+      "audience": "for Molly",
+      "added": "2026-11-26",
+      "emoji": "🔨"
+    },
+    {
+      "title": "Molly's Bus Buddies",
+      "description": "A calm planning puzzle: send colour-matched buses so the line keeps moving.",
+      "url": "https://stubbsd.github.io/molly-bus-buddies/",
+      "audience": "for Molly",
+      "added": "2026-11-25",
+      "emoji": "🚌"
+    },
+    {
+      "title": "Molly Hole",
+      "description": "Steer a growing hole that swallows a whole town.",
+      "url": "https://stubbsd.github.io/molly-hole-fresh/",
+      "audience": "for Molly",
+      "added": "2026-11-02",
+      "emoji": "🕳️"
+    },
+    {
+      "title": "Molly's Bottle Smash",
+      "description": "Aim and throw balls to smash bottles, plates and cups off the shelves.",
+      "url": "https://stubbsd.github.io/molly-bottle-smash/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🎯"
+    },
+    {
+      "title": "Molly's Gallop & Roll",
+      "description": "Roll a ball into holes to gallop your horse down the carnival track.",
+      "url": "https://stubbsd.github.io/molly-gallop-roll/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🐴"
+    },
+    {
+      "title": "Molly Colour Sort",
+      "description": "Pour layered colours between tubes until each tube holds a single colour.",
+      "url": "https://stubbsd.github.io/molly-colour-sort/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🧪"
+    },
+    {
+      "title": "Pebble Garden",
+      "description": "Slide coloured pebbles out through their matching exits.",
+      "url": "https://stubbsd.github.io/pebble-garden/",
+      "audience": "for Molly",
+      "added": "2026-11-01",
+      "emoji": "🪨"
+    }
+  ]
+}</script>
+  <script>
+    (function () {
+      var grid = document.getElementById('grid');
+      var status = document.getElementById('status');
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function badgeClass(audience) {
+        var a = (audience || '').toLowerCase();
+        if (a.indexOf('molly') !== -1) return 'molly';
+        if (a.indexOf('grown') !== -1) return 'grown';
+        return '';
+      }
+
+      function render(data) {
+        var games = (data && data.games) ? data.games : (Array.isArray(data) ? data : []);
+        if (!games.length) {
+          status.hidden = false;
+          status.textContent = 'No games listed yet.';
+          grid.innerHTML = '';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < games.length; i++) {
+          var g = games[i] || {};
+          var title = esc(g.title || 'Untitled');
+          var desc = esc(g.description || '');
+          var url = esc(g.url || '#');
+          var emoji = esc(g.emoji || '🎮');
+          var audience = g.audience ? esc(g.audience) : '';
+          var badge = audience
+            ? '<span class="badge ' + badgeClass(g.audience) + '">' + audience + '</span>'
+            : '';
+          html +=
+            '<article class="card">' +
+              '<div class="top">' +
+                '<div class="emoji" aria-hidden="true">' + emoji + '</div>' +
+                '<div>' +
+                  '<h2 class="title">' + title + '</h2>' +
+                  badge +
+                '</div>' +
+              '</div>' +
+              '<p class="desc">' + desc + '</p>' +
+              '<a class="play" href="' + url + '">Play</a>' +
+            '</article>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function fallback() {
+        try {
+          return JSON.parse(document.getElementById('games-fallback').textContent);
+        } catch (e) {
+          return { games: [] };
+        }
+      }
+
+      function load() {
+        if (typeof fetch !== 'function') {
+          render(fallback());
+          return;
+        }
+        fetch('games.json', { cache: 'no-store' }).then(function (res) {
+          if (!res.ok) throw new Error('bad status');
+          return res.json();
+        }).then(function (data) {
+          render(data);
+        }).catch(function () {
+          render(fallback());
+        });
+      }
+
+      load();
+    })();
+  </script>
+</body>
+</html>
