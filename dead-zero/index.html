@@ -32,7 +32,7 @@
     })
     .then(function (code) {
       var script = document.createElement("script");
-      script.textContent = code.replace('assetBase: "./",', 'assetBase: "' + ART + '",');
+      script.textContent = code.split('assetBase: "./"').join('assetBase: "' + ART + '"');
       document.body.appendChild(script);
     })
     .catch(function () {
