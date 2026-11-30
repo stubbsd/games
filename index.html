@@ -167,6 +167,14 @@
   <script type="application/json" id="games-fallback">{
   "games": [
     {
+      "title": "Dead Zero",
+      "description": "Bolt-action sniper overwatch. Hold a ruined street against the dead.",
+      "url": "https://stubbsd.github.io/dead-zero/",
+      "audience": "grown-up",
+      "added": "2026-11-30",
+      "emoji": "🧟"
+    },
+    {
       "title": "Battle Chess",
       "description": "Offline chess against the computer, with animated capture fights.",
       "url": "https://stubbsd.github.io/battle-chess/",
@@ -261,10 +269,10 @@
 
       function esc(s) {
         return String(s == null ? '' : s)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/&/g, '&')
+          .replace(/</g, '<')
+          .replace(/>/g, '>')
+          .replace(/"/g, '"');
       }
 
       function badgeClass(audience) {
